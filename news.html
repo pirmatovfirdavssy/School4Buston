@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>События и Новости | СОУ №4 им. В.Я. Опланчука</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Alpine.js for Animations -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#00f2ff',
+                        secondary: '#bd00ff',
+                        dark: '#050510',
+                        card: '#0f111a',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050510; color: white; overflow-x: hidden; }
+        
+        /* Glassmorphism Card */
+        .news-card {
+            background: rgba(15, 17, 26, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .news-card:hover {
+            border-color: rgba(0, 242, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 242, 255, 0.15), inset 0 0 20px rgba(0, 242, 255, 0.05);
+            transform: translateY(-10px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00f2ff 0%, #bd00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Image Zoom Effect */
+        .img-container {
+            overflow: hidden;
+        }
+        .img-zoom {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .news-card:hover .img-zoom {
+            transform: scale(1.1);
+        }
+
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-dark" x-data="{ showItems: false }" x-init="setTimeout(() => showItems = true, 100)">
+
+    <!-- Navigation (Simple Back) -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass border-b border-white/5">
+        <div class="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-gray-400 hover:text-primary transition-colors group">
+                <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="text-sm font-medium">На главную</span>
+            </a>
+            <div class="text-xs font-mono text-gray-500">СОУ №4 // БУСТОН</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="pt-32 pb-20 relative overflow-hidden">
+        <!-- Background Ambient Light -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] -z-10"></div>
+
+        <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-20">
+                <span class="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-mono tracking-widest uppercase mb-4 animate-pulse">
+                    Информационный Портал
+                </span>
+                <h2 class="text-4xl md:text-6xl font-display font-bold mb-6">
+                    События и <br>
+                    <span class="text-gradient">Новости Школы</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Будьте в курсе всех событий нашей школы. От спортивных побед до научных открытий наших учеников.
+                </p>
+            </div>
+
+            <!-- News Grid (9 Items) -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Item 1: Kosmonavtika -->
+                <article class="news-card rounded-3xl overflow-hidden group flex flex-col h-full"
+                         x-show="showItems"
+                         x-transition:enter="transition ease-out duration-700"
+                         x-transition:enter-start="opacity-0 translate-y-12"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         style="transition-delay: 100ms;">
+                    <div class="img-container relative aspect-[4/3]">
+                        <img src="https://placehold.co/800x600/0f111a/00f2ff?text=День+Космонавтики" alt="News" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-secondary/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-secondary/50 shadow-lg shadow-secondary/20">
+                            <span class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                Праздник
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-2 mb-3 text-xs font-mono text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            12 Апреля 2026
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors line-clamp-2">День Космонавтики в Бустоне</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                            Торжественная линейка и выставка моделей ракет. Ученики 9-х классов представили проекты по освоению Марса.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Item 2: Olympiad -->
+                <article class="news-card rounded-3xl overflow-hidden group flex flex-col h-full"
+                         x-show="showItems"
+                         x-transition:enter="transition ease-out duration-700"
+                         x-transition:enter-start="opacity-0 translate-y-12"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         style="transition-delay: 200ms;">
+                    <div class="img-container relative aspect-[4/3]">
+                        <img src="https://placehold.co/800x600/0f111a/bd00ff?text=Победа+в+Олимпиаде" alt="News" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-primary/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-primary/50 shadow-lg shadow-primary/20">
+                            <span class="text-xs font-bold text-dark uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                                Наука
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-2 mb-3 text-xs font-mono text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            20 Апреля 2026
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-secondary transition-colors line-clamp-2">Итоги весенней олимпиады</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                            Наши ученики заняли призовые места по физике и математике. Поздравляем 10 "А" класс с первым местом!
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Item 3: Graduation -->
+                <article class="news-card rounded-3xl overflow-hidden group flex flex-col h-full"
+                         x-show="showItems"
+                         x-transition:enter="transition ease-out duration-700"
+                         x-transition:enter-start="opacity-0 translate-y-12"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         style="transition-delay: 300ms;">
+                    <div class="img-container relative aspect-[4/3]">
+                        <img src="/oborona.jpg" alt="News" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 shadow-lg">
+                            <span class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                                Важно
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-2 mb-3 text-xs font-mono text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            2 Мая 2026
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-white transition-colors line-clamp-2">День гражданской обороны в нашей школе</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                        Учащиеся успешно отработали навыки действий в чрезвычайных ситуациях.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Item 4: IT Class -->
+                <article class="news-card rounded-3xl overflow-hidden group flex flex-col h-full"
+                         x-show="showItems"
+                         x-transition:enter="transition ease-out duration-700"
+                         x-transition:enter-start="opacity-0 translate-y-12"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         style="transition-delay: 400ms;">
+                    <div class="img-container relative aspect-[4/3]">
+                        <img src="https://placehold.co/800x600/0f111a/00f2ff?text=Новый+IT+Класс" alt="News" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-primary/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-primary/50 shadow-lg shadow-primary/20">
+                            <span class="text-xs font-bold text-dark uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                Технологии
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-2 mb-3 text-xs font-mono text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            15 Апреля 2026
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors line-clamp-2">Открытие нового компьютерного класса</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                            В рамках программы цифровизации установлено 30 новых рабочих мест с современным ПО для уроков информатики.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Item 5: Navruz -->
+                <article class="news-card rounded-3xl overflow-hidden group flex flex-col h-full"
+                         x-show="showItems"
+                         x-transition:enter="transition ease-out duration-700"
+                         x-transition:enter-start="opacity-0 translate-y-12"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         style="transition-delay: 500ms;">
+                    <div class="img-container relative aspect-[4/3]">
+                        <img src="/navruz.jpg" alt="News" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-pink-500/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-pink-500/50 shadow-lg shadow-pink-500/20">
+                            <span class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Культура
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-2 mb-3 text-xs font-mono text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            21 Марта 2026
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-pink-400 transition-colors line-clamp-2">Праздник Навруз</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                            Концертная программа, национальные игры и угощения во дворе школы. Праздник весны и обновления.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Item 6: Football -->
+                <article class="news-card rounded-3xl overflow-hidden group flex flex-col h-full"
+                         x-show="showItems"
+                         x-transition:enter="transition ease-out duration-700"
+                         x-transition:enter-start="opacity-0 translate-y-12"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         style="transition-delay: 600ms;">
+                    <div class="img-container relative aspect-[4/3]">
+                        <img src="/voll.jpg" alt="News" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-blue-500/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-blue-500/50 shadow-lg shadow-blue-500/20">
+                            <span class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                Спорт
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-2 mb-3 text-xs font-mono text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            10 Апреля 2026
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors line-clamp-2">Волейбольный турнир</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                            Сборная школы заняла второе место в городском турнире среди старших классов. Поздравляем команду!
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Item 7: Ecology -->
+                <article class="news-card rounded-3xl overflow-hidden group flex flex-col h-full"
+                         x-show="showItems"
+                         x-transition:enter="transition ease-out duration-700"
+                         x-transition:enter-start="opacity-0 translate-y-12"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         style="transition-delay: 700ms;">
+                    <div class="img-container relative aspect-[4/3]">
+                        <img src="https://placehold.co/800x600/0f111a/10b981?text=Экологический+Субботник" alt="News" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-green-500/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-green-500/50 shadow-lg shadow-green-500/20">
+                            <span class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Экология
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-2 mb-3 text-xs font-mono text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            05 Апреля 2026
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-green-400 transition-colors line-clamp-2">Всеобщий субботник</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                            Ученики 8-х классов провели уборку территории парка Гагарина. Чистота начинается с нас!
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Item 8: Parents Meeting -->
+                <article class="news-card rounded-3xl overflow-hidden group flex flex-col h-full"
+                         x-show="showItems"
+                         x-transition:enter="transition ease-out duration-700"
+                         x-transition:enter-start="opacity-0 translate-y-12"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         style="transition-delay: 800ms;">
+                    <div class="img-container relative aspect-[4/3]">
+                        <img src="https://placehold.co/800x600/0f111a/f59e0b?text=Родительское+Собрание" alt="News" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-yellow-500/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-yellow-500/50 shadow-lg shadow-yellow-500/20">
+                            <span class="text-xs font-bold text-dark uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                Объявление
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-2 mb-3 text-xs font-mono text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            01 Мая 2026
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-yellow-400 transition-colors line-clamp-2">Общешкольное собрание</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                            Родительское собрание для родителей 5-9 классов состоится в актовом зале. Явка обязательна.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Item 9: Victory Day (New) -->
+                <article class="news-card rounded-3xl overflow-hidden group flex flex-col h-full"
+                         x-show="showItems"
+                         x-transition:enter="transition ease-out duration-700"
+                         x-transition:enter-start="opacity-0 translate-y-12"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         style="transition-delay: 900ms;">
+                    <div class="img-container relative aspect-[4/3]">
+                        <img src="XXXL.webp" alt="News" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-red-600/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-red-600/50 shadow-lg shadow-red-600/20">
+                            <span class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                                Память
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-2 mb-3 text-xs font-mono text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            09 Мая 2026
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-red-400 transition-colors line-clamp-2">День Победы</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                            Торжественное возложение цветов к памятнику героям. Концерт военной песни и встреча с ветеранами.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
+

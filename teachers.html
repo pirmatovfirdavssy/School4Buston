@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Администрация и Педагогический состав | СОУ №4</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background-color: #050510; color: white; overflow-x: hidden; }
+        
+        /* Cyber-Glassmorphism */
+        .glass-card {
+            background: rgba(15, 17, 26, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 242, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 242, 255, 0.15), inset 0 0 20px rgba(0, 242, 255, 0.05);
+            transform: translateY(-8px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00f2ff 0%, #bd00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .neon-ring {
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+            border: 2px solid rgba(0, 242, 255, 0.4);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .teacher-grid-mobile {
+                grid-template-columns: repeat(2, 1fr) !important; /* 2 колонки на телефоне */
+                gap: 12px !important;
+            }
+            .teacher-info-mobile {
+                font-size: 10px !important; /* Чуть меньше шрифт на мобильном */
+                line-height: 1.2 !important;
+            }
+            .teacher-name-mobile {
+                font-size: 11px !important;
+                font-weight: 700 !important;
+            }
+        }
+
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass border-b border-white/5">
+        <div class="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-gray-400 hover:text-primary transition-colors group">
+                <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="text-sm font-medium">На главную</span>
+            </a>
+            <div class="text-xs font-mono text-gray-500">СОУ №4 // БУСТОН</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="pt-32 pb-20 relative overflow-hidden">
+        <!-- Background Ambient Light -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] -z-10"></div>
+
+        <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-20">
+                <span class="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-mono tracking-widest uppercase mb-4 animate-pulse">
+                    Команда Профессионалов
+                </span>
+                <h2 class="text-4xl md:text-6xl font-display font-bold mb-6">
+                    Администрация и <br>
+                    <span class="text-gradient">Педагогический Состав</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Люди, которые создают будущее. Квалифицированные специалисты, преданные своему делу.
+                </p>
+            </div>
+
+            <!-- ADMINISTRATION SECTION -->
+            <div class="mb-32">
+                <div class="grid md:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1: Director -->
+                    <div class="glass-card rounded-3xl p-8 relative group overflow-hidden">
+                        <div class="absolute top-0 right-0 w-48 h-48 bg-primary/10 rounded-full blur-3xl -mr-24 -mt-24 transition-all group-hover:bg-primary/20"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="w-40 h-40 mx-auto mb-6 rounded-full neon-ring p-1 bg-dark/50 backdrop-blur-sm relative">
+                                <img src="/director.jpg" alt="Максудова Шахло" class="w-full h-full object-cover rounded-full transform group-hover:scale-110 transition duration-500">
+                                <div class="absolute -bottom-2 -right-2 w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center shadow-lg border-2 border-dark">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Максудова Шахло 
+                            <br>Хабибовна</h3>
+                            <p class="text-primary font-mono text-sm mb-4">Директор школы</p>
+                            <div class="flex justify-center gap-2 mb-6 flex-wrap">
+                                <span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-gray-300">Высшая категория</span>
+                                <span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-gray-300">20+ лет стажа</span>
+                            </div>
+                            <blockquote class="text-xs text-gray-400 italic border-t border-white/10 pt-4">
+                                "Образование — это не подготовка к жизни, это сама жизнь."
+                            </blockquote>
+                        <a href="pedsostav.html"
+                        class="group mt-5 inline-flex items-center text-sm font-medium text-gray-300 hover:text-primary transition-colors duration-300">
+                        <span>Узнать подробнее</span>
+                        <svg class="ml-2 w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Deputy 1 -->
+                    <div class="glass-card rounded-3xl p-8 relative group overflow-hidden">
+                        <div class="absolute top-0 right-0 w-48 h-48 bg-secondary/10 rounded-full blur-3xl -mr-24 -mt-24 transition-all group-hover:bg-secondary/20"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="w-40 h-40 mx-auto mb-6 rounded-full neon-ring p-1 bg-dark/50 backdrop-blur-sm relative" style="border-color: rgba(189, 0, 255, 0.4); box-shadow: 0 0 15px rgba(189, 0, 255, 0.3);">
+                                <img src="na.jpg" alt="Миркамолова Насиба" class="w-full h-full object-cover rounded-full transform group-hover:scale-110 transition duration-500">
+                                <div class="absolute -bottom-2 -right-2 w-10 h-10 bg-gradient-to-br from-secondary to-purple-600 rounded-full flex items-center justify-center shadow-lg border-2 border-dark">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Миркамолова Насиба Насрулаевна</h3>
+                            <p class="text-secondary font-mono text-sm mb-4">Завуч по УВР</p>
+                            <div class="flex justify-center gap-2 mb-6 flex-wrap">
+                                <span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-gray-300">Высшая категория</span>
+                                <span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-gray-300">Отличник образования</span>
+                            </div>
+                            <blockquote class="text-xs text-gray-400 italic border-t border-white/10 pt-4">
+                                "Качество обучения зависит от качества планирования."
+                            </blockquote>
+                        <a href="pedsostav.html"
+                        class="group mt-5 inline-flex items-center text-sm font-medium text-gray-300 hover:text-primary transition-colors duration-300">
+                        <span>Узнать подробнее</span>
+                        <svg class="ml-2 w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Deputy 2 -->
+                    <div class="glass-card rounded-3xl p-8 relative group overflow-hidden">
+                        <div class="absolute top-0 right-0 w-48 h-48 bg-primary/10 rounded-full blur-3xl -mr-24 -mt-24 transition-all group-hover:bg-primary/20"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="w-40 h-40 mx-auto mb-6 rounded-full neon-ring p-1 bg-dark/50 backdrop-blur-sm relative">
+                                <img src="/madjidova.jpg" alt="Маджидова Максадой" class="w-full h-full object-cover rounded-full transform group-hover:scale-110 transition duration-500">
+                                <div class="absolute -bottom-2 -right-2 w-10 h-10 bg-gradient-to-br from-primary to-blue-600 rounded-full flex items-center justify-center shadow-lg border-2 border-dark">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Маджидова Максадой Азимчоновна</h3>
+                            <p class="text-primary font-mono text-sm mb-4">Завуч по ВР</p>
+                            <div class="flex justify-center gap-2 mb-6 flex-wrap">
+                                <span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-gray-300">Первая категория</span>
+                                <span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-gray-300">15+ лет стажа</span>
+                            </div>
+                            <blockquote class="text-xs text-gray-400 italic border-t border-white/10 pt-4">
+                                "Воспитание — это пример, вдохновленный любовью."
+                            </blockquote>
+                        <a href="pedsostav.html"
+                        class="group mt-5 inline-flex items-center text-sm font-medium text-gray-300 hover:text-primary transition-colors duration-300">
+                        <span>Узнать подробнее</span>
+                        <svg class="ml-2 w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TEACHING STAFF GRID -->
+            <div class="relative">
+                <div class="absolute left-0 top-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent -z-10"></div>
+                
+                <div class="bg-dark/40 backdrop-blur-md border border-white/10 rounded-3xl p-8 md:p-12 overflow-hidden relative">
+                    <!-- Background Grid Pattern -->
+                    <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#00f2ff 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+                    <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                        <!-- Left: Stats & Info -->
+                        <div class="space-y-8">
+                            <div>
+                                <h3 class="text-3xl font-display font-bold mb-4">Педагогический <span class="text-gradient">Состав</span></h3>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Нашу школу представляют более <span class="text-white font-bold">20+ квалифицированных учителей</span>. Специалисты высшей и первой категории, любящие свой предмет.
+                                </p>
+                            </div>
+
+                            <!-- Achievements Grid -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="glass p-4 rounded-xl flex items-center gap-4 border-l-4 border-primary">
+                                    <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-2xl font-bold text-white">15+</div>
+                                        <div class="text-xs text-gray-400 uppercase">Отличников образования</div>
+                                    </div>
+                                </div>
+                                <div class="glass p-4 rounded-xl flex items-center gap-4 border-l-4 border-secondary">
+                                    <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-2xl font-bold text-white">40+</div>
+                                        <div class="text-xs text-gray-400 uppercase">Высшая категория</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Teachers Grid (Updated with Info) -->
+                        <!-- Добавлен класс teacher-grid-mobile для мобильной версии -->
+                        <div class="grid grid-cols-3 gap-4 teacher-grid-mobile">
+                            
+                            <!-- Teacher 1 -->
+                            <div class="aspect-square rounded-2xl overflow-hidden border border-white/10 group relative bg-dark">
+                                <img src="/ped1.jpg" alt="Исобоева Нодира" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity flex flex-col justify-end p-3">
+                                    <span class="text-white teacher-name-mobile mb-1">Исобоева Нодира Тохирбобоевна</span>
+                                    <span class="text-gray-300 text-[9px] teacher-info-mobile">Руководитель МО математики</span>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 2 -->
+                            <div class="aspect-square rounded-2xl overflow-hidden border border-white/10 group relative bg-dark translate-y-4 md:translate-y-4">
+                                <img src="/ped3.jpg" alt="Ёрматова Шахло" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity flex flex-col justify-end p-3">
+                                    <span class="text-white teacher-name-mobile mb-1">Ёрматова Шахло Абдувохидовна</span>
+                                    <span class="text-gray-300 text-[9px] teacher-info-mobile">Завуч начальной школы</span>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 3 -->
+                            <div class="aspect-square rounded-2xl overflow-hidden border border-white/10 group relative bg-dark">
+                                <img src="/ped4.jpg" alt="Самадова Замирахон" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity flex flex-col justify-end p-3">
+                                    <span class="text-white teacher-name-mobile mb-1">Самадова Замирахон Абдулатифовна</span>
+                                    <span class="text-gray-300 text-[9px] teacher-info-mobile">Психолог школы</span>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 4 -->
+                            <div class="aspect-square rounded-2xl overflow-hidden border border-white/10 group relative bg-dark -translate-y-4 md:-translate-y-4">
+                                <img src="/dos2.jpg" alt="Хайдарова Джамиля" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity flex flex-col justify-end p-3">
+                                    <span class="text-white teacher-name-mobile mb-1">Хайдарова Джамиля Умаралиевна</span>
+                                    <span class="text-gray-300 text-[9px] teacher-info-mobile">Руководитель МО анг. языка</span>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 5 -->
+                            <div class="aspect-square rounded-2xl overflow-hidden border border-white/10 group relative bg-dark">
+                                <img src="/ped2.jpg" alt="Амони Ануша" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity flex flex-col justify-end p-3">
+                                    <span class="text-white teacher-name-mobile mb-1">Амони Ануша Хамралиевна</span>
+                                    <span class="text-gray-300 text-[9px] teacher-info-mobile">Организатор мероприятий, учитель русского языка</span>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 6 -->
+                            <div class="aspect-square rounded-2xl overflow-hidden border border-white/10 group relative bg-dark translate-y-4 md:translate-y-4">
+                                <img src="/ped5.jpg" alt="Болтубоев Толиббой Тохирбоевич" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity flex flex-col justify-end p-3">
+                                    <span class="text-white teacher-name-mobile mb-1">Болтубоев Толиббой Тохирбоевич</span>
+                                    <span class="text-gray-300 text-[9px] teacher-info-mobile">Учитель по информатике</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#00f2ff',
+                        secondary: '#bd00ff',
+                        dark: '#050510',
+                        card: '#0f111a',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
+

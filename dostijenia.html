@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Достижения | СОУ №4 им. В.Я. Опланчука</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ============================================ */
+        /* BASE STYLES */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(ellipse at top, #0f172a 0%, #020617 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 70px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -50%;
+            right: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ============================================ */
+        /* NAVIGATION */
+        /* ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 16, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 44px;
+        }
+
+        .back-button:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateX(-4px);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22d3ee;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-size: 11px;
+            color: #64748b;
+            font-family: monospace;
+        }
+
+        /* ============================================ */
+        /* HEADER */
+        /* ============================================ */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #22d3ee;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.5);
+            transform: scale(1.05);
+        }
+
+        .page-header h1 {
+            font-size: clamp(28px, 8vw, 48px);
+            font-weight: 900;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #22d3ee 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            padding: 0 16px;
+        }
+
+        /* ============================================ */
+        /* SECTION TITLES */
+        /* ============================================ */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(24px, 6vw, 36px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* ============================================ */
+        /* MAIN SHOWCASE */
+        /* ============================================ */
+        .showcase-section {
+            margin-bottom: 80px;
+        }
+
+        .showcase-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .showcase-card:hover {
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .showcase-image {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .showcase-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .showcase-card:hover .showcase-image img {
+            transform: scale(1.1);
+        }
+
+        .showcase-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+
+        .showcase-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            background: rgba(6, 182, 212, 0.9);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .showcase-card:hover .showcase-badge {
+            background: rgba(6, 182, 212, 1);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
+        }
+
+        .showcase-content {
+            padding: 32px;
+        }
+
+        .showcase-content h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .showcase-card:hover .showcase-content h3 {
+            color: #22d3ee;
+        }
+
+        .showcase-content p {
+            font-size: 15px;
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .showcase-stats {
+            display: flex;
+            gap: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .showcase-stat {
+            text-align: center;
+        }
+
+        .showcase-stat-value {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+
+        .showcase-stat-label {
+            font-size: 12px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================ */
+        /* GALLERY */
+        /* ============================================ */
+        .gallery-section {
+            margin-bottom: 80px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .gallery-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.2);
+        }
+
+        .gallery-card:active {
+            transform: scale(0.98);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-card:hover .gallery-image img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+        }
+
+        .gallery-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-1 .gallery-badge {
+            background: rgba(34, 211, 238, 0.9);
+        }
+
+        .gallery-2 .gallery-badge {
+            background: rgba(244, 114, 182, 0.9);
+        }
+
+        .gallery-3 .gallery-badge {
+            background: rgba(251, 191, 36, 0.9);
+        }
+
+        .gallery-card:hover .gallery-badge {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .gallery-content {
+            padding: 24px;
+        }
+
+        .gallery-content h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-card:hover .gallery-content h3 {
+            color: #22d3ee;
+        }
+
+        .gallery-content .subtitle-tj {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .gallery-content p {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .gallery-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gallery-date {
+            font-size: 12px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .gallery-date i {
+            color: #22d3ee;
+        }
+
+        .gallery-count {
+            font-size: 12px;
+            color: #22d3ee;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-card:hover .gallery-count {
+            transform: translateX(4px);
+        }
+
+        .gallery-count i {
+            transition: all 0.3s ease;
+        }
+
+        .gallery-card:hover .gallery-count i {
+            transform: scale(1.2);
+        }
+
+        /* ============================================ */
+        /* STATS */
+        /* ============================================ */
+        .stats-section {
+            margin-bottom: 80px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+        }
+
+        .stat-card:active {
+            transform: scale(0.98);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .stat-icon i {
+            font-size: 28px;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-icon i {
+            transform: scale(1.1);
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-value {
+            transform: scale(1.1);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover .stat-label {
+            color: #22d3ee;
+        }
+
+        .stat-label-tj {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* ============================================ */
+        /* DESKTOP STYLES */
+        /* ============================================ */
+        @media (min-width: 768px) {
+            .navbar-content {
+                padding: 16px 24px;
+            }
+
+            .page-header {
+                padding: 100px 0 80px;
+            }
+
+            .showcase-image {
+                height: 500px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* ============================================ */
+        /* UTILITY CLASSES */
+        /* ============================================ */
+        .glass {
+            background: rgba(5, 5, 16, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .text-primary {
+            color: #22d3ee;
+        }
+
+        * {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="/index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>На главную</span>
+                </a>
+            </div>
+            
+            <div class="nav-right">
+                <div class="status-dot"></div>
+                <span class="status-text">СОУ №4 // БУСТОН</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="page-header">
+            <div class="badge">
+                <span class="dot"></span>
+                Наши победы
+            </div>
+            <h1>Достижения Школы</h1>
+            <p>
+                Гордость нашей школы — победы учеников в олимпиадах, конкурсах и спортивных соревнованиях
+            </p>
+        </header>
+
+        <!-- ============================================ -->
+        <!-- MAIN SHOWCASE -->
+        <!-- ============================================ -->
+        <section class="showcase-section">
+            <div class="section-title">
+                <h2>Все достижения в одном месте</h2>
+                <p>Наши главные победы и награды</p>
+            </div>
+
+            <div class="showcase-card">
+                <div class="showcase-image">
+                    <img src="dosss.jpg">
+                    <div class="showcase-overlay"></div>
+                    <span class="showcase-badge">🏆 Главная витрина</span>
+                </div>
+                <div class="showcase-content">
+                    <h3>Наши главные достижения</h3>
+                    <p>
+                        За последние годы ученики СОУ №4 им. В.Я. Опланчука завоевали более 50 наград различного уровня — от школьных олимпиад до республиканских конкурсов. 
+                        Мы гордимся каждым нашим учеником и их стремлением к знаниям и победам.
+                    </p>
+                    <div class="showcase-stats">
+                        <div class="showcase-stat">
+                            <div class="showcase-stat-value">50+</div>
+                            <div class="showcase-stat-label">Наград</div>
+                        </div>
+                        <div class="showcase-stat">
+                            <div class="showcase-stat-value">30+</div>
+                            <div class="showcase-stat-label">Олимпиад</div>
+                        </div>
+                        <div class="showcase-stat">
+                            <div class="showcase-stat-value">100+</div>
+                            <div class="showcase-stat-label">Участников</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- ACHIEVEMENTS GALLERY -->
+        <!-- ============================================ -->
+        <section class="gallery-section">
+            <div class="section-title">
+                <h2>Категории достижений</h2>
+                <p>Наши победы по направлениям</p>
+            </div>
+
+            <div class="gallery-grid">
+                
+                <!-- Olympiads -->
+                <div class="gallery-card gallery-1">
+                    <div class="gallery-image">
+                        <img src="/dos1 (2).jpg" alt="Олимпиады">
+                        <div class="gallery-overlay"></div>
+                        <span class="gallery-badge">📚 Олимпиады</span>
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Предметные олимпиады</h3>
+                        <p class="subtitle-tj">Олимпиадаҳои фаннӣ</p>
+                        <p>
+                            Победители республиканских олимпиад по математике, физике, химии и языкам. 
+                            Наши ученики регулярно занимают призовые места.
+                        </p>
+                        <div class="gallery-meta">
+                            <div class="gallery-date">
+                                <i class="fas fa-calendar"></i>
+                                <span>2024-2025</span>
+                            </div>
+                            <div class="gallery-count">
+                                <i class="fas fa-trophy"></i>
+                                <span>20+ наград</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sports -->
+                <div class="gallery-card gallery-2">
+                    <div class="gallery-image">
+                        <img src="/dos1 (4).jpg" alt="Спорт">
+                        <div class="gallery-overlay"></div>
+                        <span class="gallery-badge">⚽ Спорт</span>
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Спортивные достижения</h3>
+                        <p class="subtitle-tj">Дастовардҳои варзишӣ</p>
+                        <p>
+                            Футбол, волейбол, лёгкая атлетика. Наша сборная — призёр городских 
+                            и областных соревнований.
+                        </p>
+                        <div class="gallery-meta">
+                            <div class="gallery-date">
+                                <i class="fas fa-calendar"></i>
+                                <span>2024-2025</span>
+                            </div>
+                            <div class="gallery-count">
+                                <i class="fas fa-medal"></i>
+                                <span>15+ медалей</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Creative -->
+                <div class="gallery-card gallery-3">
+                    <div class="gallery-image">
+                        <img src="/dos1 (3).jpg" alt="Творчество">
+                        <div class="gallery-overlay"></div>
+                        <span class="gallery-badge">🎨 Творчество</span>
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Творческие конкурсы</h3>
+                        <p class="subtitle-tj">Озмунҳои эҷодӣ</p>
+                        <p>
+                            Музыка, рисование, танцы, театр. Наши талантливые ученики — 
+                            победители творческих фестивалей.
+                        </p>
+                        <div class="gallery-meta">
+                            <div class="gallery-date">
+                                <i class="fas fa-calendar"></i>
+                                <span>2024-2025</span>
+                            </div>
+                            <div class="gallery-count">
+                                <i class="fas fa-star"></i>
+                                <span>15+ побед</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- STATS -->
+        <!-- ============================================ -->
+        <section class="stats-section">
+            <div class="section-title">
+                <h2>Достижения в цифрах</h2>
+                <p>Наши показатели за последний год</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-value">50+</div>
+                    <div class="stat-label">Наград всего</div>
+                    <div class="stat-label-tj">Ҷоизаҳо</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="stat-value">25+</div>
+                    <div class="stat-label">Золотых медалей</div>
+                    <div class="stat-label-tj">Медалҳои тиллоӣ</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">100+</div>
+                    <div class="stat-label">Участников</div>
+                    <div class="stat-label-tj">Иштирокчиён</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-percent"></i>
+                    </div>
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Поступление</div>
+                    <div class="stat-label-tj">Доҳул</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        console.log('✅ Achievements Page Loaded');
+        console.log('📍 Tajik symbols: ғ, ӣ, қ, ӯ, ҳ, ҷ');
+    </script>
+</body>
+</html>
+

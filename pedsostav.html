@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Администрация и Педагогический Состав | СОУ №4 им. В.Я. Опланчука</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ============================================ */
+        /* BASE STYLES */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(ellipse at top, #0f172a 0%, #020617 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 70px;
+        }
+
+        /* Background Glow Effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -50%;
+            right: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ============================================ */
+        /* NAVIGATION */
+        /* ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 16, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 44px;
+        }
+
+        .back-button:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateX(-4px);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22d3ee;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-size: 11px;
+            color: #64748b;
+            font-family: monospace;
+        }
+
+        /* ============================================ */
+        /* HEADER */
+        /* ============================================ */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #22d3ee;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.5);
+            transform: scale(1.05);
+        }
+
+        .page-header h1 {
+            font-size: clamp(28px, 8vw, 48px);
+            font-weight: 900;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #22d3ee 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            padding: 0 16px;
+        }
+
+        /* ============================================ */
+        /* SECTION TITLES */
+        /* ============================================ */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(24px, 6vw, 36px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* ============================================ */
+        /* ADMINISTRATION CARDS - IMPROVED PHOTOS */
+        /* ============================================ */
+        .admin-section {
+            margin-bottom: 80px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .admin-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        .admin-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.2);
+        }
+
+        /* IMPROVED PHOTO CONTAINER */
+        .admin-photo {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        .admin-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.6s ease;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+
+        .admin-card:hover .admin-photo img {
+            transform: scale(1.08);
+        }
+
+        .admin-photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+        }
+
+        .admin-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 6px 14px;
+            background: rgba(6, 182, 212, 0.9);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .admin-info {
+            padding: 32px;
+        }
+
+        .admin-name {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .admin-card:hover .admin-name {
+            color: #22d3ee;
+        }
+
+        .admin-position {
+            font-size: 14px;
+            color: #22d3ee;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .admin-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .admin-meta-item i {
+            color: #22d3ee;
+            font-size: 14px;
+        }
+
+        .admin-bio-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-bio-title i {
+            color: #22d3ee;
+        }
+
+        .admin-bio {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Admin Colors */
+        .admin-1 .admin-badge {
+            background: rgba(34, 211, 238, 0.9);
+        }
+
+        .admin-2 .admin-badge {
+            background: rgba(244, 114, 182, 0.9);
+        }
+
+        .admin-3 .admin-badge {
+            background: rgba(251, 191, 36, 0.9);
+        }
+
+        /* ============================================ */
+        /* TEACHERS GRID - IMPROVED PHOTOS */
+        /* ============================================ */
+        .teachers-section {
+            margin-bottom: 80px;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .teacher-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        .teacher-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.2);
+        }
+
+        /* IMPROVED PHOTO CONTAINER */
+        .teacher-photo {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        .teacher-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.6s ease;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+
+        .teacher-card:hover .teacher-photo img {
+            transform: scale(1.08);
+        }
+
+        .teacher-photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+        }
+
+        .teacher-info {
+            padding: 28px;
+        }
+
+        .teacher-name {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .teacher-card:hover .teacher-name {
+            color: #22d3ee;
+        }
+
+        .teacher-position {
+            font-size: 13px;
+            color: #22d3ee;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .teacher-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .teacher-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .teacher-meta-item i {
+            color: #22d3ee;
+            font-size: 12px;
+        }
+
+        .teacher-bio-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .teacher-bio-title i {
+            color: #22d3ee;
+        }
+
+        .teacher-bio {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        /* Teacher Colors */
+        .teacher-1 .teacher-badge {
+            background: rgba(34, 211, 238, 0.9);
+        }
+
+        .teacher-2 .teacher-badge {
+            background: rgba(244, 114, 182, 0.9);
+        }
+
+        .teacher-3 .teacher-badge {
+            background: rgba(251, 191, 36, 0.9);
+        }
+
+        .teacher-4 .teacher-badge {
+            background: rgba(168, 85, 247, 0.9);
+        }
+
+        .teacher-5 .teacher-badge {
+            background: rgba(16, 185, 129, 0.9);
+        }
+
+        .teacher-6 .teacher-badge {
+            background: rgba(249, 115, 22, 0.9);
+        }
+
+        /* ============================================ */
+        /* STATS */
+        /* ============================================ */
+        .stats-section {
+            margin-bottom: 80px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+        }
+
+        .stat-card:active {
+            transform: scale(0.98);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .stat-icon i {
+            font-size: 28px;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-icon i {
+            transform: scale(1.1);
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-value {
+            transform: scale(1.1);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover .stat-label {
+            color: #22d3ee;
+        }
+
+        .stat-label-tj {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* ============================================ */
+        /* DESKTOP STYLES */
+        /* ============================================ */
+        @media (min-width: 768px) {
+            .navbar-content {
+                padding: 16px 24px;
+            }
+
+            .page-header {
+                padding: 100px 0 80px;
+            }
+
+            .admin-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .teachers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .teachers-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ============================================ */
+        /* UTILITY CLASSES */
+        /* ============================================ */
+        .glass {
+            background: rgba(5, 5, 16, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .text-primary {
+            color: #22d3ee;
+        }
+
+        * {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="/index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>На главную</span>
+                </a>
+            </div>
+            
+            <div class="nav-right">
+                <div class="status-dot"></div>
+                <span class="status-text">СОУ №4 // БУСТОН</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="page-header">
+            <div class="badge">
+                <span class="dot"></span>
+                Наша команда
+            </div>
+            <h1>Администрация и Педагогический Состав</h1>
+            <p>
+                Квалифицированные специалисты, преданные своему делу и любящие своих учеников
+            </p>
+        </header>
+
+        <!-- ============================================ -->
+        <!-- ADMINISTRATION -->
+        <!-- ============================================ -->
+        <section class="admin-section">
+            <div class="section-title">
+                <h2>Руководство Школы</h2>
+                <p>Администрация образовательного учреждения</p>
+            </div>
+
+            <div class="admin-grid">
+                
+                <!-- Director -->
+                <div class="admin-card admin-1">
+                    <div class="admin-photo">
+                        <img src="/director.jpg" alt="Максудова Шахло Хабибовна" onerror="this.src='https://placehold.co/400x500/0f172a/22d3ee?text=Директор'">
+                        <div class="admin-photo-overlay"></div>
+                        <span class="admin-badge">Директор</span>
+                    </div>
+                    <div class="admin-info">
+                        <h3 class="admin-name">Максудова Шахло Хабибовна</h3>
+                        <p class="admin-position">Директор школы</p>
+                        <div class="admin-meta">
+                            <div class="admin-meta-item">
+                                <i class="fas fa-award"></i>
+                                <span>Высшая категория</span>
+                            </div>
+                            <div class="admin-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>10+ лет стажа</span>
+                            </div>
+                            <div class="admin-meta-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>ДДХ имени академика Б. Гафурова</span>
+                            </div>
+                        </div>
+                        <div class="admin-bio-title">
+                            <i class="fas fa-book-open"></i>
+                            <span>Биография</span>
+                        </div>
+                        <p class="admin-bio">
+                        Максудова Шахло Хабибовна — директор школы. Родилась 17 мая 1981 года. 
+                        В 2016 году окончила ДДХ имени академика Б. Гафурова. 
+                        Осуществляет руководство образовательным учреждением, 
+                        обеспечивая организацию учебного процесса и развитие школы. 
+                        Педагогический стаж более 10 лет. Прошла курсы повышения квалификации в области современного 
+                        менеджмента образования. Под её руководством школа стала одной из лучших в регионе, 
+                        внедрены инновационные методики обучения, улучшена материально-техническая база.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Deputy 1 -->
+                <div class="admin-card admin-2">
+                    <div class="admin-photo">
+                        <img src="na.jpg" alt="Миркамолова Насиба Насулаевна" onerror="this.src='https://placehold.co/400x500/0f172a/f472b6?text=Завуч+УВР'">
+                        <div class="admin-photo-overlay"></div>
+                        <span class="admin-badge">Завуч по УВР</span>
+                    </div>
+                    <div class="admin-info">
+                        <h3 class="admin-name">Миркамолова Насиба Насрулаевна</h3>
+                        <p class="admin-position">Завуч по учебно-воспитательной работе</p>
+                        <div class="admin-meta">
+                            <div class="admin-meta-item">
+                                <i class="fas fa-award"></i>
+                                <span>Высшая категория</span>
+                            </div>
+                            <div class="admin-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>18+ лет стажа</span>
+                            </div>
+                            <div class="admin-meta-item">
+                                <i class="fas fa-star"></i>
+                                <span>Отличник образования</span>
+                            </div>
+                        </div>
+                        <div class="admin-bio-title">
+                            <i class="fas fa-book-open"></i>
+                            <span>Биография</span>
+                        </div>
+                        <p class="admin-bio">
+                        Миркамолова Насиба Насрулаевна — заместитель директора по учебно-воспитательной работе (УВР). 
+                        Родилась 23 октября 1987 года. В 2020 году окончила ХГУ (Худжандский государственный университет). 
+                        Педагогический стаж — 10 лет. Организует и координирует учебный процесс, 
+                        контролирует качество образования и работу педагогов.
+                        Специализируется на организации учебного процесса и методической поддержке учителей. 
+                        Разработала и внедрила несколько программ по повышению качества образования. 
+                        Регулярно проводит открытые уроки.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Deputy 2 -->
+                <div class="admin-card admin-3">
+                    <div class="admin-photo">
+                        <img src="/madjidova.jpg" alt="Маджидова Максадой Азимчоновна" onerror="this.src='https://placehold.co/400x500/0f172a/fbbf24?text=Завуч+ВР'">
+                        <div class="admin-photo-overlay"></div>
+                        <span class="admin-badge">Завуч по ВР</span>
+                    </div>
+                    <div class="admin-info">
+                        <h3 class="admin-name">Маджидова Максадой Азимчоновна</h3>
+                        <p class="admin-position">Завуч по воспитательной работе</p>
+                        <div class="admin-meta">
+                            <div class="admin-meta-item">
+                                <i class="fas fa-award"></i>
+                                <span>Первая категория</span>
+                            </div>
+                            <div class="admin-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>15+ лет стажа</span>
+                            </div>
+                            <div class="admin-meta-item">
+                                <i class="fas fa-heart"></i>
+                                <span>Курсы психологии</span>
+                            </div>
+                        </div>
+                        <div class="admin-bio-title">
+                            <i class="fas fa-book-open"></i>
+                            <span>Биография</span>
+                        </div>
+                        <p class="admin-bio">
+                            Маджидова Максадой Азимчоновна — учитель русского языка и литературы, 
+                            заместитель директора по воспитательной части. Родилась 8 июня 1966 года. 
+                            В 1988 году окончила ДДХ (1983–1988). Осуществляет педагогическую деятельность
+                            в сфере преподавания русского языка и литературы, а также организует воспитательную работу в школе. 
+                            Уделяет внимание формированию нравственных ценностей и развитию учащихся.
+                            Отвечает за организацию внеклассной работы, патриотическое воспитание и 
+                            взаимодействие с родителями.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- TEACHERS -->
+        <!-- ============================================ -->
+        <section class="teachers-section">
+            <div class="section-title">
+                <h2>Педагогический Состав</h2>
+                <p>Наши учителя — гордость школы</p>
+            </div>
+
+            <div class="teachers-grid">
+                
+                <!-- Teacher 1 -->
+                <div class="teacher-card teacher-1">
+                    <div class="teacher-photo">
+                        <img src="/ped1.jpg" alt="Исобоева Нодира Тохирбобоевна" onerror="this.src='https://placehold.co/400x450/0f172a/22d3ee?text=Учитель+1'">
+                        <div class="teacher-photo-overlay"></div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Исобоева Нодира Тохирбобоевна</h3>
+                        <p class="teacher-position">Руководитель МО математики</p>
+                        <div class="teacher-meta">
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-award"></i>
+                                <span>Высшая категория</span>
+                            </div>
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>40 лет стажа</span>
+                            </div>
+                        </div>
+                        <div class="teacher-bio-title">
+                            <i class="fas fa-book-open"></i>
+                            <span>Биография</span>
+                        </div>
+                        <p class="teacher-bio">
+                        Исобоева Нодира Тохирбобоевна — учитель математики и физики. Родилась 23 апреля 1965 года. 
+                        В 1987 году окончила ЛГПИ имени С.М. Кирова. Педагогический стаж — 40 лет. 
+                        В своей деятельности уделяет внимание развитию логического мышления 
+                        и пониманию фундаментальных основ. Учитель математики, физики и астрономий. 
+                        Её ученики ежегодно занимают призовые места на олимпиадах.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Teacher 2 -->
+                <div class="teacher-card teacher-2">
+                    <div class="teacher-photo">
+                        <img src="/ped3.jpg" alt="Ёрматова Шахло Абдувохидовна" onerror="this.src='https://placehold.co/400x450/0f172a/f472b6?text=Учитель+2'">
+                        <div class="teacher-photo-overlay"></div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Ёрматова Шахло Абдувохидовна</h3>
+                        <p class="teacher-position">Завуч начальной школы</p>
+                        <div class="teacher-meta">
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-award"></i>
+                                <span>Высшая категория</span>
+                            </div>
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>30 лет стажа</span>
+                            </div>
+                        </div>
+                        <div class="teacher-bio-title">
+                            <i class="fas fa-book-open"></i>
+                            <span>Биография</span>
+                        </div>
+                        <p class="teacher-bio">
+                        Ерматова Шахлочон Абдувахидовна — учитель начальных классов. Родилась 2 апреля 1976 года. 
+                        В 2004 году окончила ДДХ имени Б. Гафурова. Педагогический стаж — 30 лет. 
+                        В своей деятельности уделяет внимание всестороннему развитию учащихся начальных классов 
+                        и формированию базовых знаний и навыков. Внедрила игровые методики обучения для младших классов. 
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Teacher 3 -->
+                <div class="teacher-card teacher-3">
+                    <div class="teacher-photo">
+                        <img src="/ped4.jpg" alt="Самадова Замирахон Абдулатифовна" onerror="this.src='https://placehold.co/400x450/0f172a/fbbf24?text=Учитель+3'">
+                        <div class="teacher-photo-overlay"></div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Самадова Замирахон Абдулатифовна</h3>
+                        <p class="teacher-position">Психолог школы</p>
+                        <div class="teacher-meta">
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-award"></i>
+                                <span>Первая категория</span>
+                            </div>
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>3 года стажа</span>
+                            </div>
+                        </div>
+                        <div class="teacher-bio-title">
+                            <i class="fas fa-book-open"></i>
+                            <span>Биография</span>
+                        </div>
+                        <p class="teacher-bio">
+                        Самадова Замирахон Абдулатифовна — педагог-психолог. Родилась 18 октября 2001 года. 
+                        В 2023 году окончила МГППУ (Московский психолого-педагогический университет). 
+                        Педагогический стаж — около 3 лет. 
+                        В своей деятельности уделяет внимание психологической поддержке учащихся 
+                        и созданию благоприятной образовательной среды.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Teacher 4 -->
+                <div class="teacher-card teacher-4">
+                    <div class="teacher-photo">
+                        <img src="/dos2.jpg" alt="Хайдарова Джамиля Умаралиевна" onerror="this.src='https://placehold.co/400x450/0f172a/a855f7?text=Учитель+4'">
+                        <div class="teacher-photo-overlay"></div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Хайдарова Джамиля Умаралиевна</h3>
+                        <p class="teacher-position">Руководитель МО английского языка</p>
+                        <div class="teacher-meta">
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-award"></i>
+                                <span>Высшая категория</span>
+                            </div>
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>26 лет стажа</span>
+                            </div>
+                        </div>
+                        <div class="teacher-bio-title">
+                            <i class="fas fa-book-open"></i>
+                            <span>Биография</span>
+                        </div>
+                        <p class="teacher-bio">
+                        Хайдарова Джамиля Умаралиевна — учитель английского языка. Родилась 2 декабря 1976 года. 
+                        В 1998 году окончила ХГУ имени Б. Гафурова. Педагогический стаж — 26 лет. 
+                        В своей деятельности уделяет внимание развитию коммуникативных навыков 
+                        и интереса к изучению английского языка.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Teacher 5 -->
+                <div class="teacher-card teacher-5">
+                    <div class="teacher-photo">
+                        <img src="/ped2.jpg" alt="Амони Ануша Хамралиевна" onerror="this.src='https://placehold.co/400x450/0f172a/10b981?text=Учитель+5'">
+                        <div class="teacher-photo-overlay"></div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Амони Ануша Хамралиевна</h3>
+                        <p class="teacher-position">Организатор мероприятий, учитель русского языка</p>
+                        <div class="teacher-meta">
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-award"></i>
+                                <span>Первая категория</span>
+                            </div>
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>11 лет стажа</span>
+                            </div>
+                        </div>
+                        <div class="teacher-bio-title">
+                            <i class="fas fa-book-open"></i>
+                            <span>Биография</span>
+                        </div>
+                        <p class="teacher-bio">
+                        Амони Ануша Хамралиевна — учитель русского языка и литературы. Родилась 13 ноября 1992 года. 
+                        В 2015 году окончила ХГУ (Худжандский государственный университет). 
+                        С 2015 года работает в сфере образования, педагогический стаж — около 11 лет. 
+                        В своей деятельности уделяет внимание развитию грамотной речи и интереса к чтению.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Teacher 6 -->
+                <div class="teacher-card teacher-6">
+                    <div class="teacher-photo">
+                        <img src="/ped5.jpg" alt="Болтубоев Т.Т." onerror="this.src='https://placehold.co/400x450/0f172a/f97316?text=Учитель+6'">
+                        <div class="teacher-photo-overlay"></div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Болтубоев Толиббой Тохирбоевич</h3>
+                        <p class="teacher-position">Учитель информатики</p>
+                        <div class="teacher-meta">
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-award"></i>
+                                <span>Высшая категория</span>
+                            </div>
+                            <div class="teacher-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>10 лет стажа</span>
+                            </div>
+                        </div>
+                        <div class="teacher-bio-title">
+                            <i class="fas fa-book-open"></i>
+                            <span>Биография</span>
+                        </div>
+                        <p class="teacher-bio">
+                        Болтубоев Толиббой Тохирбоевич — учитель математики и информатики. 
+                        Родился 8 мая 1994 года. В 2016 году окончил ХГУ (Худжандский государственный университет). 
+                        Педагогический стаж — 10 лет. В своей деятельности уделяет внимание развитию логического мышления
+                        и навыков работы с информационными технологиями.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- STATS -->
+        <!-- ============================================ -->
+        <section class="stats-section">
+            <div class="section-title">
+                <h2>Педагоги в цифрах</h2>
+                <p>Наши показатели</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-value">35+</div>
+                    <div class="stat-label">Учителей</div>
+                    <div class="stat-label-tj">Омӯзгорон</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="stat-value">25+</div>
+                    <div class="stat-label">Высшая категория</div>
+                    <div class="stat-label-tj">Гурӯҳи олӣ</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value">15+</div>
+                    <div class="stat-label">Средний стаж</div>
+                    <div class="stat-label-tj">Таҷриба</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Высшее образование</div>
+                    <div class="stat-label-tj">Маълумот</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        console.log('✅ Staff Page Loaded');
+        console.log('📍 Tajik symbols: ғ, ӣ, қ, ӯ, ҳ, ҷ');
+    </script>
+</body>
+</html>
+

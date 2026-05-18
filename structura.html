@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Структура Школы | СОУ №4 им. В.Я. Опланчука</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ============================================ */
+        /* BASE STYLES */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(ellipse at top, #0f172a 0%, #020617 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 70px;
+        }
+
+        /* Background Glow Effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -50%;
+            right: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ============================================ */
+        /* NAVIGATION */
+        /* ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 16, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 44px;
+        }
+
+        .back-button:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateX(-4px);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22d3ee;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-size: 11px;
+            color: #64748b;
+            font-family: monospace;
+        }
+
+        /* ============================================ */
+        /* HEADER */
+        /* ============================================ */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #22d3ee;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .badge:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.5);
+            transform: scale(1.05);
+        }
+
+        .page-header h1 {
+            font-size: clamp(28px, 8vw, 48px);
+            font-weight: 900;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #22d3ee 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            padding: 0 16px;
+        }
+
+        /* ============================================ */
+        /* SECTION TITLES */
+        /* ============================================ */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title .badge {
+            margin-bottom: 16px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(24px, 6vw, 36px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 14px;
+            color: #94a3b8;
+            padding: 0 16px;
+        }
+
+        /* ============================================ */
+        /* DIRECTOR CARD */
+        /* ============================================ */
+        .management-section {
+            margin-bottom: 80px;
+        }
+
+        .director-card {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        .director-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.2);
+        }
+
+        .director-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            padding: 4px;
+            flex-shrink: 0;
+            transition: all 0.4s ease;
+        }
+
+        .director-card:hover .director-avatar {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+        }
+
+        .director-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #020617;
+        }
+
+        .director-info {
+            text-align: center;
+        }
+
+        .director-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(6, 182, 212, 0.2);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #22d3ee;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .director-card:hover .director-badge {
+            background: rgba(6, 182, 212, 0.3);
+            border-color: rgba(6, 182, 212, 0.5);
+            transform: scale(1.05);
+        }
+
+        .director-info h2 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .director-info .subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .director-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #cbd5e1;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.4);
+            color: #22d3ee;
+            transform: translateY(-2px);
+        }
+
+        /* ============================================ */
+        /* DEPARTMENTS GRID */
+        /* ============================================ */
+        .departments-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .department-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            min-height: 200px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .department-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.2);
+        }
+
+        .department-card:active {
+            transform: scale(0.98);
+        }
+
+        .dept-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--card-color), var(--card-color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .department-card:hover .dept-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.4);
+        }
+
+        .dept-icon i {
+            font-size: 28px;
+            color: #ffffff;
+            transition: all 0.4s ease;
+        }
+
+        .department-card:hover .dept-icon i {
+            transform: scale(1.1);
+        }
+
+        .department-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .department-card:hover h3 {
+            color: #22d3ee;
+        }
+
+        .department-card .subtitle-tj {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .department-card p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .department-card .staff-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #64748b;
+            transition: all 0.3s ease;
+        }
+
+        .department-card:hover .staff-count {
+            color: #22d3ee;
+        }
+
+        .department-card .staff-count i {
+            color: var(--card-color);
+            transition: all 0.3s ease;
+        }
+
+        .department-card:hover .staff-count i {
+            transform: scale(1.2);
+        }
+
+        /* Department Colors */
+        .dept-1 { --card-color: #22d3ee; --card-color-secondary: #3b82f6; }
+        .dept-2 { --card-color: #f472b6; --card-color-secondary: #ec4899; }
+        .dept-3 { --card-color: #fbbf24; --card-color-secondary: #f59e0b; }
+        .dept-4 { --card-color: #a855f7; --card-color-secondary: #8b5cf6; }
+        .dept-5 { --card-color: #10b981; --card-color-secondary: #059669; }
+        .dept-6 { --card-color: #f97316; --card-color-secondary: #ea580c; }
+
+        /* ============================================ */
+        /* BUILDINGS */
+        /* ============================================ */
+        .buildings-section {
+            margin-bottom: 80px;
+        }
+
+        .buildings-showcase {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .building-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .building-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+            border-color: rgba(6, 182, 212, 0.4);
+        }
+
+        .building-card:active {
+            transform: scale(0.98);
+        }
+
+        .building-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .building-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .building-card:hover .building-image img {
+            transform: scale(1.1);
+        }
+
+        .building-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .building-card:hover .building-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+        }
+
+        .building-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 6px 12px;
+            background: rgba(6, 182, 212, 0.9);
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .building-card:hover .building-badge {
+            background: rgba(6, 182, 212, 1);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .building-content {
+            padding: 20px;
+        }
+
+        .building-content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .building-card:hover .building-content h3 {
+            color: #22d3ee;
+        }
+
+        .building-content .subtitle-tj {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .building-content p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .building-stats {
+            display: flex;
+            gap: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .building-stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #64748b;
+            transition: all 0.3s ease;
+        }
+
+        .building-card:hover .building-stat {
+            color: #22d3ee;
+        }
+
+        .building-stat i {
+            color: #22d3ee;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .building-card:hover .building-stat i {
+            transform: scale(1.2);
+        }
+
+        /* ============================================ */
+        /* ACTIVITIES */
+        /* ============================================ */
+        .activities-section {
+            margin-bottom: 80px;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .activity-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            min-height: 180px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .activity-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateX(8px);
+            box-shadow: 0 10px 40px rgba(6, 182, 212, 0.2);
+        }
+
+        .activity-card:active {
+            transform: scale(0.98);
+        }
+
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--activity-color), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .activity-card:hover::before {
+            width: 6px;
+            background: linear-gradient(to bottom, var(--activity-color), var(--activity-color-secondary));
+        }
+
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--activity-color), var(--activity-color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            transition: all 0.4s ease;
+        }
+
+        .activity-card:hover .activity-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .activity-icon i {
+            font-size: 22px;
+            color: #ffffff;
+            transition: all 0.4s ease;
+        }
+
+        .activity-card:hover .activity-icon i {
+            transform: scale(1.1);
+        }
+
+        .activity-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .activity-card:hover h3 {
+            color: #22d3ee;
+        }
+
+        .activity-card .subtitle-tj {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .activity-card p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Activity Colors */
+        .activity-1 { --activity-color: #22d3ee; --activity-color-secondary: #3b82f6; }
+        .activity-2 { --activity-color: #f472b6; --activity-color-secondary: #ec4899; }
+        .activity-3 { --activity-color: #fbbf24; --activity-color-secondary: #f59e0b; }
+        .activity-4 { --activity-color: #a855f7; --activity-color-secondary: #8b5cf6; }
+        .activity-5 { --activity-color: #10b981; --activity-color-secondary: #059669; }
+        .activity-6 { --activity-color: #f97316; --activity-color-secondary: #ea580c; }
+        .activity-7 { --activity-color: #ef4444; --activity-color-secondary: #dc2626; }
+        .activity-8 { --activity-color: #06b6d4; --activity-color-secondary: #0891b2; }
+
+        /* ============================================ */
+        /* TIMELINE */
+        /* ============================================ */
+        .timeline-section {
+            margin-bottom: 80px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #22d3ee, #a855f7);
+        }
+
+        .timeline-item {
+            display: flex;
+            padding: 16px 0;
+            position: relative;
+            width: 100%;
+            padding-left: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(8px);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 20px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: translateY(-50%) scale(1.3);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.8);
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            transition: all 0.4s ease;
+        }
+
+        .timeline-item:hover .timeline-content {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 10px 40px rgba(6, 182, 212, 0.2);
+        }
+
+        .timeline-content:active {
+            transform: scale(0.98);
+        }
+
+        .timeline-time {
+            font-size: 11px;
+            color: #22d3ee;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-content h3 {
+            color: #22d3ee;
+        }
+
+        .timeline-content p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* ============================================ */
+        /* GALLERY */
+        /* ============================================ */
+        .gallery-section {
+            margin-bottom: 80px;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .bento-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 250px;
+            transition: all 0.4s ease;
+        }
+
+        .bento-item:hover {
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 10px 40px rgba(6, 182, 212, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .bento-item:active {
+            transform: scale(0.98);
+        }
+
+        .bento-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%);
+            transition: all 0.6s ease;
+        }
+
+        .bento-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .bento-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            opacity: 0.6;
+            transition: all 0.4s ease;
+        }
+
+        .bento-item:hover::after {
+            opacity: 0.4;
+        }
+
+        .bento-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .bento-item:hover .bento-caption {
+            transform: translateY(-4px);
+        }
+
+        .bento-caption h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .bento-item:hover .bento-caption h4 {
+            color: #22d3ee;
+        }
+
+        .bento-caption p {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        /* ============================================ */
+        /* STATS */
+        /* ============================================ */
+        .stats-section {
+            margin-bottom: 80px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+        }
+
+        .stat-card:active {
+            transform: scale(0.98);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.15) rotate(5deg);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(168, 85, 247, 0.3));
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .stat-icon i {
+            font-size: 28px;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-icon i {
+            transform: scale(1.1);
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-value {
+            transform: scale(1.1);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover .stat-label {
+            color: #22d3ee;
+        }
+
+        .stat-label-tj {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* ============================================ */
+        /* DESKTOP STYLES */
+        /* ============================================ */
+        @media (min-width: 768px) {
+            .navbar-content {
+                padding: 16px 24px;
+            }
+
+            .page-header {
+                padding: 100px 0 80px;
+            }
+
+            .director-card {
+                flex-direction: row;
+                padding: 40px;
+            }
+
+            .director-tags {
+                justify-content: flex-start;
+            }
+
+            .departments-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .buildings-showcase {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .activities-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 250px);
+            }
+
+            .bento-1 {
+                grid-column: 1 / 2;
+                grid-row: 1 / 3;
+            }
+
+            .bento-2 { grid-column: 2 / 3; grid-row: 1 / 2; }
+            .bento-3 { grid-column: 2 / 3; grid-row: 2 / 3; }
+            .bento-4 { grid-column: 1 / 2; grid-row: 3 / 4; }
+            .bento-5 { grid-column: 2 / 3; grid-row: 3 / 4; }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .timeline::before {
+                left: 50%;
+            }
+
+            .timeline-item {
+                width: 50%;
+                padding-left: 0;
+                padding-right: 40px;
+                justify-content: flex-end;
+            }
+
+            .timeline-item:nth-child(even) {
+                margin-left: 50%;
+                padding-left: 40px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .timeline-dot {
+                left: 50%;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-dot {
+                right: -7px;
+                left: auto;
+            }
+
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: -7px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .departments-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .buildings-showcase {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .activities-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(2, 280px);
+            }
+
+            .bento-1 {
+                grid-column: 1 / 3;
+                grid-row: 1 / 3;
+            }
+
+            .bento-2 { grid-column: 3 / 4; grid-row: 1 / 2; }
+            .bento-3 { grid-column: 4 / 5; grid-row: 1 / 2; }
+            .bento-4 { grid-column: 3 / 4; grid-row: 2 / 3; }
+            .bento-5 { grid-column: 4 / 5; grid-row: 2 / 3; }
+        }
+
+        /* ============================================ */
+        /* UTILITY CLASSES */
+        /* ============================================ */
+        .glass {
+            background: rgba(5, 5, 16, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .text-primary {
+            color: #22d3ee;
+        }
+
+        * {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="/index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>На главную</span>
+                </a>
+            </div>
+            
+            <div class="nav-right">
+                <div class="status-dot"></div>
+                <span class="status-text">СОУ №4 // БУСТОН</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="page-header">
+            <div class="badge">
+                <span class="dot"></span>
+                Вся структура школы
+            </div>
+            <h1>Структура Нашей Школы</h1>
+            <p>
+                От управления до каждого уголка — узнайте всё о том, как устроена СОУ №4 им. В.Я. Опланчука
+            </p>
+        </header>
+
+        <!-- ============================================ -->
+        <!-- MANAGEMENT STRUCTURE -->
+        <!-- ============================================ -->
+        <section class="management-section">
+            <div class="section-title">
+                <div class="badge">
+                    <i class="fas fa-sitemap"></i>
+                    Управление
+                </div>
+                <h2>Органы управления</h2>
+                <p>Кто руководит школой и как всё организовано</p>
+            </div>
+
+            <!-- Director -->
+            <div class="director-card">
+                <div class="director-avatar">
+                    <img src="/director.jpg" alt="Максудова Шахло Хабибовна">
+                </div>
+                <div class="director-info">
+                    <div class="director-badge">ДИРЕКТОР ШКОЛЫ</div>
+                    <h2>Максудова Шахло Хабибовна</h2>
+                    <p class="subtitle">Высшая квалификационная категория • Стаж работы более 20 лет</p>
+                    <div class="director-tags">
+                        <span class="tag">🏆 Герой образования</span>
+                        <span class="tag">⭐ Отличник образования РТ</span>
+                        <span class="tag">📚 20+ лет опыта</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Departments -->
+            <div class="departments-grid">
+                
+                <div class="department-card dept-1">
+                    <div class="dept-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Учебная часть</h3>
+                    <p class="subtitle-tj">Қисми таълимӣ</p>
+                    <p>Организация учебного процесса, расписание, контроль успеваемости, методическая поддержка.</p>
+                    <div class="staff-count">
+                        <i class="fas fa-users"></i>
+                        <span>1 сотрудник</span>
+                    </div>
+                </div>
+
+                <div class="department-card dept-2">
+                    <div class="dept-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Воспитательная работа</h3>
+                    <p class="subtitle-tj">Кори тарбиявӣ</p>
+                    <p>Внеклассные мероприятия, патриотическое воспитание, работа с родителями.</p>
+                    <div class="staff-count">
+                        <i class="fas fa-users"></i>
+                        <span>1 сотрудник</span>
+                    </div>
+                </div>
+
+                <div class="department-card dept-3">
+                    <div class="dept-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Хозяйственный отдел</h3>
+                    <p class="subtitle-tj">Шӯъбаи хоҷагӣ</p>
+                    <p>Ремонт помещений, закупка оборудования, уборка территории, охрана.</p>
+                    <div class="staff-count">
+                        <i class="fas fa-users"></i>
+                        <span>10 сотрудников</span>
+                    </div>
+                </div>
+
+                <div class="department-card dept-4">
+                    <div class="dept-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>IT-сектор</h3>
+                    <p class="subtitle-tj">Бахши IT</p>
+                    <p>Компьютерные классы, сайт школы, техподдержка.</p>
+                    <div class="staff-count">
+                        <i class="fas fa-users"></i>
+                        <span>1 сотрудник</span>
+                    </div>
+                </div>
+
+                <div class="department-card dept-5">
+                    <div class="dept-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Психологическая служба</h3>
+                    <p class="subtitle-tj">Хизмати равоншиносӣ</p>
+                    <p>Психологическая поддержка, профориентация, консультации.</p>
+                    <div class="staff-count">
+                        <i class="fas fa-users"></i>
+                        <span>1 сотрудник</span>
+                    </div>
+                </div>
+
+                <div class="department-card dept-6">
+                    <div class="dept-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Канцелярия</h3>
+                    <p class="subtitle-tj">Кантсерия</p>
+                    <p>Документооборот, приём посетителей, архив, отчётность.</p>
+                    <div class="staff-count">
+                        <i class="fas fa-users"></i>
+                        <span>1 сотрудник</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SCHOOL BUILDINGS -->
+        <!-- ============================================ -->
+        <section class="buildings-section">
+            <div class="section-title">
+                <div class="badge">
+                    <i class="fas fa-building"></i>
+                    Здания
+                </div>
+                <h2>Структура зданий</h2>
+                <p>Из чего состоит наша школа</p>
+            </div>
+
+            <div class="buildings-showcase">
+                
+                <div class="building-card">
+                    <div class="building-image">
+                        <img src="/pop.jpg" alt="Главный корпус">
+                        <div class="building-overlay"></div>
+                        <span class="building-badge">Основной</span>
+                    </div>
+                    <div class="building-content">
+                        <h3>Главный учебный корпус</h3>
+                        <p class="subtitle-tj">Бинои асосии таълимӣ</p>
+                        <p>4 этажа, 35 учебных классов, актовый зал, библиотека. Уроки для 5-11 классов.</p>
+                        <div class="building-stats">
+                            <div class="building-stat">
+                                <i class="fas fa-layer-group"></i>
+                                <span>4 этажа</span>
+                            </div>
+                            <div class="building-stat">
+                                <i class="fas fa-door-open"></i>
+                                <span>35 классов</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="building-card">
+                    <div class="building-image">
+                        <img src="/xxp.jpg" alt="Начальная школа">
+                        <div class="building-overlay"></div>
+                        <span class="building-badge">1-4 классы</span>
+                    </div>
+                    <div class="building-content">
+                        <h3>Корпус начальных классов</h3>
+                        <p class="subtitle-tj">Бинои синфҳои ибтидоӣ</p>
+                        <p>Отдельный вход, 12 классов, своя столовая.</p>
+                        <div class="building-stats">
+                            <div class="building-stat">
+                                <i class="fas fa-layer-group"></i>
+                                <span>1 этаж</span>
+                            </div>
+                            <div class="building-stat">
+                                <i class="fas fa-door-open"></i>
+                                <span>12 классов</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="building-card">
+                    <div class="building-image">
+                        <img src="/spirty.jpg" alt="Спортзал">
+                        <div class="building-overlay"></div>
+                        <span class="building-badge">Спорт</span>
+                    </div>
+                    <div class="building-content">
+                        <h3>Спортивный комплекс</h3>
+                        <p class="subtitle-tj">Маҷмааи варзишӣ</p>
+                        <p>Большой спортзал, актовый зал, малый зал, раздевалки, площадка.</p>
+                        <div class="building-stats">
+                            <div class="building-stat">
+                                <i class="fas fa-basketball-ball"></i>
+                                <span>3 зала</span>
+                            </div>
+                            <div class="building-stat">
+                                <i class="fas fa-running"></i>
+                                <span>Площадка</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- ACTIVITIES -->
+        <!-- ============================================ -->
+        <section class="activities-section">
+            <div class="section-title">
+                <div class="badge">
+                    <i class="fas fa-calendar-alt"></i>
+                    Деятельность
+                </div>
+                <h2>Что происходит внутри</h2>
+                <p>Учебный процесс и мероприятия</p>
+            </div>
+
+            <div class="activities-grid">
+                
+                <div class="activity-card activity-1">
+                    <div class="activity-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Уроки</h3>
+                    <p class="subtitle-tj">Дарсҳо</p>
+                    <p>Ежедневно с 08:00 до 13:05. 6 уроков по 45 минут. Большая перемена 15 минут.</p>
+                </div>
+
+                <div class="activity-card activity-2">
+                    <div class="activity-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Кружки и секции</h3>
+                    <p class="subtitle-tj">Маҳфилҳо</p>
+                    <p>Танцы, музыка, рисование, программирование, спорт.</p>
+                </div>
+
+                <div class="activity-card activity-3">
+                    <div class="activity-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Олимпиады</h3>
+                    <p class="subtitle-tj">Олимпиадаҳо</p>
+                    <p>Школьные, городские, республиканские олимпиады по всем предметам.</p>
+                </div>
+
+                <div class="activity-card activity-4">
+                    <div class="activity-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Мероприятия</h3>
+                    <p class="subtitle-tj">Чорабиниҳо</p>
+                    <p>Праздники, концерты. Навруз, День знаний.</p>
+                </div>
+
+                <div class="activity-card activity-5">
+                    <div class="activity-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Лабораторные</h3>
+                    <p class="subtitle-tj">Корҳои озмоишӣ</p>
+                    <p>Химия, физика, биология — современные лаборатории для экспериментов.</p>
+                </div>
+
+                <div class="activity-card activity-6">
+                    <div class="activity-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Библиотека</h3>
+                    <p class="subtitle-tj">Китобхона</p>
+                    <p>1000+ книг, читальный зал.</p>
+                </div>
+
+                <div class="activity-card activity-7">
+                    <div class="activity-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Питание</h3>
+                    <p class="subtitle-tj">Ғизо</p>
+                    <p>Столовая на 20 мест, горячее питание, буфет.</p>
+                </div>
+
+                <div class="activity-card activity-8">
+                    <div class="activity-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Родительские собрания</h3>
+                    <p class="subtitle-tj">Волидон</p>
+                    <p>Ежемесячные собрания, консультации, родительский комитет.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- TIMELINE -->
+        <!-- ============================================ -->
+        <section class="timeline-section">
+            <div class="section-title">
+                <div class="badge">
+                    <i class="fas fa-clock"></i>
+                    Распорядок
+                </div>
+                <h2>Один день из жизни школы</h2>
+                <p>Типичный учебный день</p>
+            </div>
+
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">07:30</div>
+                        <h3>🌅 Приход учителей</h3>
+                        <p>Педагоги готовятся к урокам, проверяют журналы.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">08:00</div>
+                        <h3>🔔 Начало занятий</h3>
+                        <p>Первый звонок, начинается первый урок.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">10:25</div>
+                        <h3>🍽️ Большая перемена</h3>
+                        <p>15 минут отдыха, питание, общение.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">13:05</div>
+                        <h3>🏫 Окончание уроков</h3>
+                        <p>Последний звонок, ученики идут домой.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">14:00</div>
+                        <h3>⚽ Кружки</h3>
+                        <p>Дополнительные занятия, спорт, творчество.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">17:00</div>
+                        <h3>🌆 Конец дня</h3>
+                        <p>Школа пустеет, подготовка к завтрашнему дню.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- GALLERY -->
+        <!-- ============================================ -->
+        <section class="gallery-section">
+            <div class="section-title">
+                <div class="badge">
+                    <i class="fas fa-camera"></i>
+                    Галерея
+                </div>
+                <h2>Жизнь школы в фото</h2>
+                <p>Моменты из жизни школы</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-item bento-1">
+                    <img src="/XXXL (1).webp" alt="Главный корпус">
+                    <div class="bento-caption">
+                        <h4>Главный корпус</h4>
+                        <p>Центр образования</p>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-2">
+                    <img src="/classss.jpg" alt="Класс">
+                    <div class="bento-caption">
+                        <h4>Учебный класс</h4>
+                        <p>Современные аудитории</p>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-3">
+                    <img src="/clasik.jpg" alt="Ученики">
+                    <div class="bento-caption">
+                        <h4>Ученики</h4>
+                        <p>Наши дети</p>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-4">
+                    <img src="/images.jpg" alt="Библиотека">
+                    <div class="bento-caption">
+                        <h4>Библиотека</h4>
+                        <p>Знания</p>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-5">
+                    <img src="/sport.jpg" alt="Спортзал">
+                    <div class="bento-caption">
+                        <h4>Спортзал</h4>
+                        <p>Здоровье</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- STATS -->
+        <!-- ============================================ -->
+        <section class="stats-section">
+            <div class="section-title">
+                <div class="badge">
+                    <i class="fas fa-chart-line"></i>
+                    Цифры
+                </div>
+                <h2>Школа в цифрах</h2>
+                <p>Масштабы и достижения</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-value">1200+</div>
+                    <div class="stat-label">Учеников</div>
+                    <div class="stat-label-tj">Хонандагон</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-value">35+</div>
+                    <div class="stat-label">Учителей</div>
+                    <div class="stat-label-tj">Омӯзгорон</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <div class="stat-value">35</div>
+                    <div class="stat-label">Классов</div>
+                    <div class="stat-label-tj">Синфҳо</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="stat-value">50+</div>
+                    <div class="stat-label">Достижений</div>
+                    <div class="stat-label-tj">Дастовардҳо</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        console.log('✅ School Structure Page Loaded');
+        console.log('📍 Tajik symbols supported: ғ, ӣ, қ, ӯ, ҳ, ҷ');
+    </script>
+</body>
+</html>
+

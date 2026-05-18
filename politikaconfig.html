@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности | СОУ №4 им. В.Я. Опланчука</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#00f2ff',
+                        secondary: '#bd00ff',
+                        dark: '#050510',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050510; color: #e2e8f0; scroll-behavior: smooth; }
+        
+        .glass-panel {
+            background: rgba(15, 17, 26, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00f2ff 0%, #bd00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050510; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f2ff; }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-dark min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-white/5">
+        <div class="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-gray-400 hover:text-primary transition-colors group">
+                <i data-lucide="arrow-left" class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform"></i>
+                <span class="text-sm font-medium">Вернуться на главную</span>
+            </a>
+            <div class="text-xs font-mono text-gray-500 tracking-widest">СОУ №4 // LEGAL</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-32 pb-20 relative overflow-hidden">
+        <!-- Background Glow -->
+        <div class="absolute top-0 left-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] -z-10"></div>
+
+        <div class="container mx-auto px-4 md:px-6 max-w-5xl">
+            
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <h1 class="text-4xl md:text-6xl font-display font-bold mb-6">
+                    Правовая <span class="text-gradient">Информация</span>
+                </h1>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Политика конфиденциальности и Пользовательское соглашение государственного образовательного учреждения.
+                </p>
+            </div>
+
+            <!-- Sticky Sidebar / Table of Contents (Desktop) -->
+            <div class="grid lg:grid-cols-4 gap-8">
+                
+                <!-- Navigation Links -->
+                <aside class="lg:col-span-1 hidden lg:block">
+                    <div class="glass-panel p-6 rounded-2xl sticky top-24">
+                        <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-white/10 pb-2">Навигация</h3>
+                        <ul class="space-y-3 text-sm text-gray-400">
+                            <li><a href="#general" class="hover:text-primary transition-colors block py-1">1. Общие положения</a></li>
+                            <li><a href="#data-collection" class="hover:text-primary transition-colors block py-1">2. Сбор данных</a></li>
+                            <li><a href="#minors" class="hover:text-primary transition-colors block py-1">3. Защита детей</a></li>
+                            <li><a href="#security" class="hover:text-primary transition-colors block py-1">4. Безопасность</a></li>
+                            <li><a href="#rights" class="hover:text-primary transition-colors block py-1">5. Ваши права</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Content Text -->
+                <article class="lg:col-span-3 space-y-12">
+                    
+                    <!-- Section 1: General -->
+                    <section id="general" class="glass-panel p-8 rounded-2xl scroll-mt-24">
+                        <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary text-sm">1</span>
+                            Общие положения
+                        </h2>
+                        <div class="prose prose-invert prose-sm max-w-none text-gray-300">
+                            <p>
+                                Настоящий документ регулирует порядок обработки и защиты информации о физических лицах, пользующихся услугами официального информационного ресурса <strong>СОУ №4 им. В.Я. Опланчука</strong> (далее — Сайт).
+                            </p>
+                            <p>
+                                Сайт является собственностью Государственного образовательного учреждения «Школа общего среднего экспериментального образования №4 имени Владимира Опланчука», расположенного по адресу: Республика Таджикистан, Согдийская область, г. Бустон, квартал Гагарина, 1-1.
+                            </p>
+                            <p class="bg-white/5 p-4 rounded-lg border-l-4 border-primary mt-4">
+                                Используя данный Сайт, вы автоматически выражаете свое согласие с условиями настоящей Политики конфиденциальности.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Section 2: Data Collection -->
+                    <section id="data-collection" class="glass-panel p-8 rounded-2xl scroll-mt-24">
+                        <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary text-sm">2</span>
+                            Сбор и использование данных
+                        </h2>
+                        <div class="prose prose-invert prose-sm max-w-none text-gray-300">
+                            <p>Мы собираем минимально необходимый объем персональных данных исключительно для обеспечения обратной связи:</p>
+                            <ul class="list-disc pl-5 space-y-2 mt-2">
+                                <li><strong>Через форму связи:</strong> ФИО, номер телефона, адрес электронной почты.</li>
+                                <li><strong>Технические данные:</strong> IP-адрес, тип браузера, время доступа (для анализа посещаемости и безопасности).</li>
+                            </ul>
+                            <p class="mt-4">
+                                Школа обязуется <strong>не передавать</strong> полученные персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством Республики Таджикистан (например, по запросу правоохранительных органов).
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Minors & Photos (Crucial for School) -->
+                    <section id="minors" class="glass-panel p-8 rounded-2xl scroll-mt-24 border border-primary/20">
+                        <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary text-sm">3</span>
+                            Безопасность несовершеннолетних
+                        </h2>
+                        <div class="prose prose-invert prose-sm max-w-none text-gray-300">
+                            <p>
+                                Администрация школы уделяет особое внимание защите прав и интересов учащихся. Мы соблюдаем этические нормы при публикации информации о детях.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 mt-4">
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <h4 class="font-bold text-white mb-2 text-sm">📸 Публикация фотографий</h4>
+                                    <p class="text-xs text-gray-400">
+                                        Размещение фотографий и видеоматериалов с участием учеников в разделе «Новости» осуществляется в рамках образовательной деятельности и открытых мероприятий. При этом мы руководствуемся согласием законных представителей, полученным при зачислении в школу.
+                                    </p>
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <h4 class="font-bold text-white mb-2 text-sm">🔒 Конфиденциальность</h4>
+                                    <p class="text-xs text-gray-400">
+                                        Мы никогда не публикуем личные данные учеников (адреса, телефоны родителей, оценки) в открытом доступе без письменного согласия.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Security -->
+                    <section id="security" class="glass-panel p-8 rounded-2xl scroll-mt-24">
+                        <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary text-sm">4</span>
+                            Защита данных
+                        </h2>
+                        <div class="prose prose-invert prose-sm max-w-none text-gray-300">
+                            <p>
+                                Для защиты ваших данных мы используем современные технологии шифрования. Передача данных между вашим браузером и нашим сервером защищена протоколом <strong>SSL (Secure Sockets Layer)</strong>.
+                            </p>
+                            <p class="mt-2 text-sm text-gray-400">
+                                Доступ к базе данных контактов имеют только уполномоченные сотрудники администрации школы.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Section 5: Rights -->
+                    <section id="rights" class="glass-panel p-8 rounded-2xl scroll-mt-24">
+                        <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary text-sm">5</span>
+                            Ваши права
+                        </h2>
+                        <div class="prose prose-invert prose-sm max-w-none text-gray-300">
+                            <p>Вы имеете право в любой момент:</p>
+                            <ul class="list-disc pl-5 space-y-2 mt-2">
+                                <li>Запросить информацию о том, какие ваши данные хранятся у нас.</li>
+                                <li>Потребовать удаления ваших персональных данных из нашей базы (за исключением данных, необходимых для отчетности перед Министерством образования).</li>
+                                <li>Отозвать согласие на обработку данных, направив письмо на email школы.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Footer Info -->
+                    <div class="pt-8 border-t border-white/10 text-center">
+                        <p class="text-sm text-gray-500 mb-2">Контакты для вопросов по политике конфиденциальности:</p>
+                        <a href="mailto:school4buston@gmail.com" class="text-primary hover:underline">school4buston@gmail.com</a>
+                        <div class="mt-8 inline-block px-6 py-3 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-gray-400">
+                            Дата последнего обновления: <span class="text-white">25 апреля 2026 г.</span>
+                        </div>
+                    </div>
+
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="border-t border-white/5 py-8 text-center text-xs text-gray-600">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2025–2026 СОУ №4 им. В.Я. Опланчука. Все права защищены.</p>
+            <p class="mt-2 opacity-50">Разработано выпускником Пирматовым Фирдавсом</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+

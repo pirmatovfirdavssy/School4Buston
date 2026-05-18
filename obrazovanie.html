@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Образование | СОУ №4 им. В.Я. Опланчука</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ============================================ */
+        /* BASE STYLES */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(ellipse at top, #0f172a 0%, #020617 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 70px;
+        }
+
+        /* Background Glow Effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -50%;
+            right: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ============================================ */
+        /* NAVIGATION */
+        /* ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 16, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 44px;
+        }
+
+        .back-button:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateX(-4px);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22d3ee;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-size: 11px;
+            color: #64748b;
+            font-family: monospace;
+        }
+
+        /* ============================================ */
+        /* HEADER */
+        /* ============================================ */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #22d3ee;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.5);
+            transform: scale(1.05);
+        }
+
+        .page-header h1 {
+            font-size: clamp(28px, 8vw, 48px);
+            font-weight: 900;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #22d3ee 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            padding: 0 16px;
+        }
+
+        /* ============================================ */
+        /* SECTION TITLES */
+        /* ============================================ */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(24px, 6vw, 36px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* ============================================ */
+        /* EDUCATION LEVELS */
+        /* ============================================ */
+        .education-section {
+            margin-bottom: 80px;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .education-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.2);
+        }
+
+        .education-card:active {
+            transform: scale(0.98);
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--edu-color), var(--edu-color-secondary));
+            transition: all 0.4s ease;
+        }
+
+        .education-card:hover::before {
+            height: 6px;
+        }
+
+        .education-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--edu-color), var(--edu-color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .education-card:hover .education-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.4);
+        }
+
+        .education-icon i {
+            font-size: 32px;
+            color: #ffffff;
+            transition: all 0.4s ease;
+        }
+
+        .education-card:hover .education-icon i {
+            transform: scale(1.1);
+        }
+
+        .education-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(6, 182, 212, 0.2);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #22d3ee;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover .education-badge {
+            background: rgba(6, 182, 212, 0.3);
+            border-color: rgba(6, 182, 212, 0.5);
+            transform: scale(1.05);
+        }
+
+        .education-content h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover .education-content h3 {
+            color: #22d3ee;
+        }
+
+        .education-content .subtitle-tj {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        .education-content p {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .education-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .education-feature {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #94a3b8;
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover .education-feature {
+            color: #22d3ee;
+        }
+
+        .education-feature i {
+            color: #22d3ee;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover .education-feature i {
+            transform: scale(1.2);
+        }
+
+        /* Education Colors */
+        .edu-1 { --edu-color: #22d3ee; --edu-color-secondary: #3b82f6; }
+        .edu-2 { --edu-color: #f472b6; --edu-color-secondary: #ec4899; }
+        .edu-3 { --edu-color: #fbbf24; --edu-color-secondary: #f59e0b; }
+
+        /* ============================================ */
+        /* SUBJECTS SECTION */
+        /* ============================================ */
+        .subjects-section {
+            margin-bottom: 80px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .subject-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateX(8px);
+            box-shadow: 0 10px 40px rgba(6, 182, 212, 0.2);
+        }
+
+        .subject-card:active {
+            transform: scale(0.98);
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--subject-color), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .subject-card:hover::before {
+            width: 6px;
+        }
+
+        .subject-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--subject-color), var(--subject-color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            transition: all 0.4s ease;
+        }
+
+        .subject-card:hover .subject-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .subject-icon i {
+            font-size: 22px;
+            color: #ffffff;
+        }
+
+        .subject-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .subject-card:hover h3 {
+            color: #22d3ee;
+        }
+
+        .subject-card p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Subject Colors */
+        .subject-1 { --subject-color: #22d3ee; --subject-color-secondary: #3b82f6; }
+        .subject-2 { --subject-color: #f472b6; --subject-color-secondary: #ec4899; }
+        .subject-3 { --subject-color: #fbbf24; --subject-color-secondary: #f59e0b; }
+        .subject-4 { --subject-color: #a855f7; --subject-color-secondary: #8b5cf6; }
+        .subject-5 { --subject-color: #10b981; --subject-color-secondary: #059669; }
+        .subject-6 { --subject-color: #f97316; --subject-color-secondary: #ea580c; }
+
+        /* ============================================ */
+        /* APPROACH SECTION */
+        /* ============================================ */
+        .approach-section {
+            margin-bottom: 80px;
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .approach-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .approach-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.2);
+        }
+
+        .approach-card:active {
+            transform: scale(0.98);
+        }
+
+        .approach-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .approach-card:hover .approach-icon {
+            transform: scale(1.15) rotate(5deg);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(168, 85, 247, 0.3));
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .approach-icon i {
+            font-size: 28px;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .approach-card:hover .approach-icon i {
+            transform: scale(1.1);
+        }
+
+        .approach-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .approach-card:hover .approach-card h3 {
+            color: #22d3ee;
+        }
+
+        .approach-card p {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* ============================================ */
+        /* STATS */
+        /* ============================================ */
+        .stats-section {
+            margin-bottom: 80px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+        }
+
+        .stat-card:active {
+            transform: scale(0.98);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .stat-icon i {
+            font-size: 28px;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-icon i {
+            transform: scale(1.1);
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover .stat-value {
+            transform: scale(1.1);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover .stat-label {
+            color: #22d3ee;
+        }
+
+        .stat-label-tj {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* ============================================ */
+        /* DESKTOP STYLES */
+        /* ============================================ */
+        @media (min-width: 768px) {
+            .navbar-content {
+                padding: 16px 24px;
+            }
+
+            .page-header {
+                padding: 100px 0 80px;
+            }
+
+            .education-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .subjects-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .approach-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .subjects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ============================================ */
+        /* UTILITY CLASSES */
+        /* ============================================ */
+        .glass {
+            background: rgba(5, 5, 16, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .text-primary {
+            color: #22d3ee;
+        }
+
+        * {
+            touch-action: manipulation;
+        }
+
+        /* ============================================ */
+        /* LIBRARY SECTION */
+        /* ============================================ */
+        .library-section {
+            margin-bottom: 80px;
+        }
+
+        .library-hero {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px 28px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .library-hero:hover {
+            border-color: rgba(6, 182, 212, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .library-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #22d3ee, #a855f7, #f472b6);
+        }
+
+        .library-hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .library-hero-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .library-hero:hover .library-hero-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.3);
+        }
+
+        .library-hero-icon i {
+            font-size: 36px;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .library-hero h3 {
+            font-size: clamp(20px, 5vw, 28px);
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .library-hero p {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .library-hero .subtitle-tj {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .library-features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .library-feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .library-feature-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(6, 182, 212, 0.15);
+        }
+
+        .library-feature-card:active {
+            transform: scale(0.98);
+        }
+
+        .library-feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--lib-color), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .library-feature-card:hover::before {
+            width: 6px;
+        }
+
+        .lib-feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--lib-color), var(--lib-color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            transition: all 0.4s ease;
+        }
+
+        .library-feature-card:hover .lib-feature-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .lib-feature-icon i {
+            font-size: 22px;
+            color: #ffffff;
+        }
+
+        .library-feature-card h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .library-feature-card:hover h4 {
+            color: #22d3ee;
+        }
+
+        .library-feature-card p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Library Colors */
+        .lib-1 { --lib-color: #22d3ee; --lib-color-secondary: #3b82f6; }
+        .lib-2 { --lib-color: #fbbf24; --lib-color-secondary: #f59e0b; }
+        .lib-3 { --lib-color: #f472b6; --lib-color-secondary: #ec4899; }
+        .lib-4 { --lib-color: #a855f7; --lib-color-secondary: #8b5cf6; }
+
+        .library-rules {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.4s ease;
+        }
+
+        .library-rules:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .library-rules h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .library-rules h4 i {
+            background: linear-gradient(135deg, #a855f7, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rules-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .rules-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.5;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .rules-list li:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.2);
+            color: #e2e8f0;
+        }
+
+        .rules-list li i {
+            color: #a855f7;
+            font-size: 14px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 1024px) {
+            .subjects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .library-features-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="nav-left">
+                <a href="/index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>На главную</span>
+                </a>
+            </div>
+            
+            <div class="nav-right">
+                <div class="status-dot"></div>
+                <span class="status-text">СОУ №4 // БУСТОН</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="page-header">
+            <div class="badge">
+                <span class="dot"></span>
+                Образовательный процесс
+            </div>
+            <h1>Образование в Нашей Школе</h1>
+            <p>
+                Современное качество обучения с углублённым изучением предметов и экспериментальными методиками
+            </p>
+        </header>
+
+        <!-- ============================================ -->
+        <!-- EDUCATION LEVELS -->
+        <!-- ============================================ -->
+        <section class="education-section">
+            <div class="section-title">
+                <h2>Ступени образования</h2>
+                <p>Три уровня обучения для всестороннего развития</p>
+            </div>
+
+            <div class="education-grid">
+                
+                <!-- Initial Education -->
+                <div class="education-card edu-1">
+                    <div class="education-icon">
+                        <i class="fas fa-shapes"></i>
+                    </div>
+                    <span class="education-badge">1-4 классы</span>
+                    <div class="education-content">
+                        <h3>Начальное образование</h3>
+                        <p class="subtitle-tj">Таҳсилоти ибтидоӣ</p>
+                        <p>Формирование базовых навыков чтения, письма и счёта. Адаптация к школьной жизни, развитие любознательности и творческих способностей.</p>
+                        <div class="education-features">
+                            <div class="education-feature">
+                                <i class="fas fa-clock"></i>
+                                <span>4 года</span>
+                            </div>
+                            <div class="education-feature">
+                                <i class="fas fa-users"></i>
+                                <span>12 классов</span>
+                            </div>
+                            <div class="education-feature">
+                                <i class="fas fa-book"></i>
+                                <span>Базовые предметы</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basic Education -->
+                <div class="education-card edu-2">
+                    <div class="education-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <span class="education-badge">5-9 классы</span>
+                    <div class="education-content">
+                        <h3>Основное образование</h3>
+                        <p class="subtitle-tj">Таҳсилоти асосӣ</p>
+                        <p>Углублённое изучение предметов, подготовка к выбору профиля. Развитие критического мышления, самостоятельности и ответственности.</p>
+                        <div class="education-features">
+                            <div class="education-feature">
+                                <i class="fas fa-clock"></i>
+                                <span>5 лет</span>
+                            </div>
+                            <div class="education-feature">
+                                <i class="fas fa-users"></i>
+                                <span>15 классов</span>
+                            </div>
+                            <div class="education-feature">
+                                <i class="fas fa-flask"></i>
+                                <span>Профильные предметы</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Education -->
+                <div class="education-card edu-3">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="education-badge">10-11 классы</span>
+                    <div class="education-content">
+                        <h3>Среднее образование</h3>
+                        <p class="subtitle-tj">Таҳсилоти миёна</p>
+                        <p>Профильное обучение, подготовка к поступлению в ВУЗы. Углублённое изучение выбранных предметов, проектная деятельность, олимпиады.</p>
+                        <div class="education-features">
+                            <div class="education-feature">
+                                <i class="fas fa-clock"></i>
+                                <span>2 года</span>
+                            </div>
+                            <div class="education-feature">
+                                <i class="fas fa-users"></i>
+                                <span>8 классов</span>
+                            </div>
+                            <div class="education-feature">
+                                <i class="fas fa-bullseye"></i>
+                                <span>Профильные предметы</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SUBJECTS -->
+        <!-- ============================================ -->
+        <section class="subjects-section">
+            <div class="section-title">
+                <h2>Учебные предметы</h2>
+                <p>Основные направления обучения</p>
+            </div>
+
+            <div class="subjects-grid">
+                
+                <div class="subject-card subject-1">
+                    <div class="subject-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Математика</h3>
+                    <p>Алгебра, геометрия, начала анализа. Подготовка к олимпиадам и экзаменам.</p>
+                </div>
+
+                <div class="subject-card subject-2">
+                    <div class="subject-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Языки</h3>
+                    <p>Таджикский, русский, английский. Углублённое изучение с носителями.</p>
+                </div>
+
+                <div class="subject-card subject-3">
+                    <div class="subject-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Естественные науки</h3>
+                    <p>Физика, химия, биология. Современные лаборатории для экспериментов.</p>
+                </div>
+
+                <div class="subject-card subject-4">
+                    <div class="subject-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Гуманитарные науки</h3>
+                    <p>История, география, обществознание. Патриотическое воспитание.</p>
+                </div>
+
+                <div class="subject-card subject-5">
+                    <div class="subject-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Информатика</h3>
+                    <p>Программирование, робототехника, цифровые технологии.</p>
+                </div>
+
+                <div class="subject-card subject-6">
+                    <div class="subject-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Творчество</h3>
+                    <p>Музыка, рисование, труд. Развитие творческих способностей.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- APPROACH -->
+        <!-- ============================================ -->
+        <section class="approach-section">
+            <div class="section-title">
+                <h2>Наш подход</h2>
+                <p>Принципы образовательного процесса</p>
+            </div>
+
+            <div class="approach-grid">
+                
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Индивидуальный подход</h3>
+                    <p>Учёт особенностей каждого ученика для максимального раскрытия потенциала.</p>
+                </div>
+
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Современные методики</h3>
+                    <p>Экспериментальные программы и инновационные технологии обучения.</p>
+                </div>
+
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Опытные педагоги</h3>
+                    <p>Квалифицированные учителя с высшей категорией и большим стажем.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- STATS -->
+        <!-- ============================================ -->
+        <section class="stats-section">
+            <div class="section-title">
+                <h2>Образование в цифрах</h2>
+                <p>Показатели учебного процесса</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value">11</div>
+                    <div class="stat-label">Лет обучения</div>
+                    <div class="stat-label-tj">Солҳои таҳсил</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="stat-value">15+</div>
+                    <div class="stat-label">Предметов</div>
+                    <div class="stat-label-tj">Фанҳо</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-value">35+</div>
+                    <div class="stat-label">Учителей</div>
+                    <div class="stat-label-tj">Омӯзгорон</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Успеваемость</div>
+                    <div class="stat-label-tj">Фаъолият</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ============================================ -->
+        <!-- LIBRARY SECTION -->
+        <!-- ============================================ -->
+        <section class="library-section">
+            <div class="section-title">
+                <h2><i class="fas fa-book" style="font-size: 0.8em; margin-right: 8px;"></i>Школьная библиотека</h2>
+                <p>Центр знаний и вдохновения</p>
+            </div>
+
+            <!-- Library Hero -->
+            <div class="library-hero">
+                <div class="library-hero-content">
+                    <div class="library-hero-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <div>
+                        <h3>Библиотека СОУ №4</h3>
+                        <p class="subtitle-tj">Китобхонаи СОШ №4</p>
+                        <p>Школьная библиотека — это не просто хранилище книг, а современный информационный центр, где ученики находят знания для учёбы, вдохновение для творчества и навыки для жизни. Наша библиотека регулярно пополняется новой литературой, учебными пособиями и энциклопедиями.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library Features -->
+            <div class="library-features-grid">
+                
+                <div class="library-feature-card lib-1">
+                    <div class="lib-feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>Книжный фонд</h4>
+                    <p>Более 12 000 экземпляров учебной, художественной и научной литературы на трёх языках.</p>
+                </div>
+
+                <div class="library-feature-card lib-2">
+                    <div class="lib-feature-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h4>Периодические издания</h4>
+                    <p>Газеты, журналы и сборники для учеников и педагогов. Актуальные материалы и свежие выпуски.</p>
+                </div>
+
+                <div class="library-feature-card lib-3">
+                    <div class="lib-feature-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h4>Читальный зал</h4>
+                    <p>Уютное пространство для чтения и подготовки к занятиям. Тихая и комфортная атмосфера.</p>
+                </div>
+
+                <div class="library-feature-card lib-4">
+                    <div class="lib-feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h4>Мероприятия</h4>
+                    <p>Регулярные книжные выставки, встречи с писателями и литературные вечера.</p>
+                </div>
+
+            </div>
+
+            <!-- Library Stats -->
+            <div class="stats-grid" style="margin-bottom: 32px;">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="stat-value">12K+</div>
+                    <div class="stat-label">Книг</div>
+                    <div class="stat-label-tj">Китобҳо</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="stat-value">800+</div>
+                    <div class="stat-label">Читателей</div>
+                    <div class="stat-label-tj">Хонандагон</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="stat-value">3K+</div>
+                    <div class="stat-label">Выдач/год</div>
+                    <div class="stat-label-tj">Содирот/сол</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Языка</div>
+                    <div class="stat-label-tj">Забонҳо</div>
+                </div>
+            </div>
+
+            <!-- Library Rules -->
+            <div class="library-rules">
+                <h4><i class="fas fa-clipboard-list"></i> Правила пользования библиотекой</h4>
+                <ul class="rules-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Библиотечный билет оформляется бесплатно при предъявлении ученического билета</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Срок выдачи учебников — на весь учебный год, художественной литературы — до 14 дней</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>В читальном зале необходимо соблюдать тишину и порядок</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>За утерянные или повреждённые книги читатель несёт ответственность</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Режим работы: Пн-Пт с 08:00 до 16:00, Сб с 09:00 до 13:00</span>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        console.log('✅ Education Page Loaded');
+        console.log('📍 Tajik symbols: ғ, ӣ, қ, ӯ, ҳ, ҷ');
+    </script>
+
+    <script>
+        console.log('✅ Education Page Loaded');
+        console.log('📍 Tajik symbols: ғ, ӣ, қ, ӯ, ҳ, ҷ');
+    </script>
+</body>
+</html>
+
